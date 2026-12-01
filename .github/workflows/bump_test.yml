@@ -1,0 +1,29 @@
+name: Bump test
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+
+  workflow_dispatch:
+    inputs:
+      action_ref:
+        description: 'zlux-builds ref'
+        default: 'zhou/fix-cli-injection-promote'
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Configure git identity
+        run: |
+          git config --global user.email "zowe-robot@users.noreply.github.com"
+          git config --global user.name "Zowe Robot"
+
+      - name: Bump (fixed)
+        uses: zowe-actions/zlux-builds/plugins/bump-version@zhou/fix-cli-injection-promote
+        with:
+          branch-name: zhou/test-bump-version
+          version: minor
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
